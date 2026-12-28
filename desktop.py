@@ -20,6 +20,18 @@ def free_port():
         return s.getsockname()[1]
 
 
+def bring_to_front():
+    """On macOS, a window started from a launcher script can open behind other windows; raise it."""
+    if sys.platform == "darwin":
+        try:
+            from AppKit import NSApplication
+            from PyObjCTools import AppHelper
+            time.sleep(0.5)
+            AppHelper.callAfter(lambda: NSApplication.sharedApplication().activateIgnoringOtherApps_(True))
+        except Exception:
+            pass
+
+
 def main():
     port = free_port()
     url = f"http://localhost:{port}"
@@ -37,7 +49,7 @@ def main():
                     raise SystemExit("The interface could not be started.")
                 time.sleep(0.5)
         webview.create_window("Pancreas morphometry", url, width=1400, height=900, min_size=(900, 600))
-        webview.start()
+        webview.start(bring_to_front)
     finally:
         server.terminate()
         try:

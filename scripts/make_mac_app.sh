@@ -18,6 +18,9 @@ cat > "$APP/Contents/Info.plist" <<EOF
   <key>CFBundleExecutable</key><string>launch</string>
   <key>LSMinimumSystemVersion</key><string>11.0</string>
   <key>NSHighResolutionCapable</key><true/>
+  <key>NSAppTransportSecurity</key><dict>
+    <key>NSAllowsLocalNetworking</key><true/>
+  </dict>
 </dict></plist>
 EOF
 cat > "$APP/Contents/MacOS/launch" <<EOF
@@ -29,9 +32,10 @@ ENV="\$HOME/.pancreas-morphometry"
 LOG="\$HOME/Library/Logs/pancreas-morphometry.log"
 {
   [ -x "\$ENV/bin/python" ] || /usr/bin/env python3 -m venv "\$ENV"
-  if ! cmp -s requirements.txt "\$ENV/installed.txt" || ! "\$ENV/bin/python" -c "import webview" 2>/dev/null; then
+  # install only if something is missing (macOS may not let the app write to an external drive)
+  if ! "\$ENV/bin/python" -c "import streamlit, webview, nibabel, skimage, scipy, pandas, matplotlib" 2>/dev/null; then
     osascript -e 'display notification "Installing the requirements (first start only)…" with title "Pancreas Morphometry"'
-    "\$ENV/bin/python" -m pip install -r requirements.txt pywebview && cp requirements.txt "\$ENV/installed.txt"
+    "\$ENV/bin/python" -m pip install -r requirements.txt pywebview
   fi
   exec "\$ENV/bin/python" desktop.py
 } >> "\$LOG" 2>&1 || osascript -e 'display alert "Pancreas Morphometry could not start" message "See ~/Library/Logs/pancreas-morphometry.log"'

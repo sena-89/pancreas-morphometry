@@ -4,4 +4,4 @@ scikit-image>=0.22
 nibabel>=5.2
 pandas>=2.0
 matplotlib>=3.8
-streamlit>=1.32
+streamlit>=1.32,<1.68  # 1.68+ shows a blank page in the macOS desktop window (Safari 17 engine)
