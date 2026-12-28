@@ -16,6 +16,7 @@ cat > "$APP/Contents/Info.plist" <<EOF
   <key>CFBundleVersion</key><string>0.1</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleExecutable</key><string>launch</string>
+  <key>CFBundleIconFile</key><string>icon</string>
   <key>LSMinimumSystemVersion</key><string>11.0</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSAppTransportSecurity</key><dict>
@@ -41,4 +42,13 @@ LOG="\$HOME/Library/Logs/pancreas-morphometry.log"
 } >> "\$LOG" 2>&1 || osascript -e 'display alert "Pancreas Morphometry could not start" message "See ~/Library/Logs/pancreas-morphometry.log"'
 EOF
 chmod +x "$APP/Contents/MacOS/launch"
+# application icon from assets/icon.png
+if [ -f "$ROOT/assets/icon.png" ]; then
+  SET="$(mktemp -d)/icon.iconset"; mkdir -p "$SET"
+  for n in 16 32 128 256 512; do
+    sips -z $n $n "$ROOT/assets/icon.png" --out "$SET/icon_${n}x${n}.png" >/dev/null
+    sips -z $((n*2)) $((n*2)) "$ROOT/assets/icon.png" --out "$SET/icon_${n}x${n}@2x.png" >/dev/null
+  done
+  iconutil -c icns "$SET" -o "$APP/Contents/Resources/icon.icns"
+fi
 echo "Created: $APP"

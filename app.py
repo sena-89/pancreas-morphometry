@@ -12,7 +12,7 @@ from pancmorph import LabelMap, NormativeModel, load_labels, measure
 ROOT = Path(__file__).resolve().parent
 PHASES = {"Non-contrast": "Non-contrast", "Arterial": "Arterial", "Venous": "Portal venous", "Delay": "Delayed"}
 
-st.set_page_config(page_title="Pancreas morphometry", layout="wide")
+st.set_page_config(page_title="Pancreas morphometry", page_icon=str(ROOT / "assets/icon.png"), layout="wide")
 st.title("Pancreas morphometry")
 st.warning("Research use only. Not a medical device and not for clinical diagnosis.")
 
