@@ -1,0 +1,15 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.DS_Store
+._*
+# never commit patient data
+*.csv
+*.xlsx
+*.dcm
+*.nii
+*.nii.gz
+!examples/synthetic_labels.nii.gz
+
+# built desktop app (scripts/make_mac_app.sh)
+*.app/
