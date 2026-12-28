@@ -70,6 +70,6 @@ python -m pancmorph labels.nii.gz --age 64 --sex F --phase Venous --out report.c
 ## License and citation
 
 - Code: MIT License (`LICENSE`).
-- Model coefficients (`pancmorph/normative_model.json`): derived from PanTS and therefore CC BY-NC-SA 4.0, non-commercial use only (`MODEL_LICENSE.md`).
+- Model coefficients (`pancmorph/normative_model.json`): estimated from PanTS (© The Johns Hopkins University, CC BY-NC-ND 4.0); non-commercial research use only, with attribution to PanTS (`MODEL_LICENSE.md`).
 
 If you use this tool, please cite the PanTS dataset (Li et al., NeurIPS 2025 Datasets and Benchmarks Track). The citation for the accompanying article will be added.
