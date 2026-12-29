@@ -70,6 +70,10 @@ python -m pancmorph labels.nii.gz --age 64 --sex F --phase Venous --out report.c
 ## License and citation
 
 - Code: MIT License (`LICENSE`).
-- Model coefficients (`pancmorph/normative_model.json`): estimated from PanTS (© The Johns Hopkins University, CC BY-NC-ND 4.0); non-commercial research use only, with attribution to PanTS (`MODEL_LICENSE.md`).
+- Model coefficients (`pancmorph/normative_model.json`): estimated from PanTS; CC BY-NC-SA 4.0, non-commercial research use only, with attribution to PanTS (`MODEL_LICENSE.md`). No PanTS images, masks, or metadata are redistributed.
 
-If you use this tool, please cite the PanTS dataset (Li et al., NeurIPS 2025 Datasets and Benchmarks Track). The citation for the accompanying article will be added.
+If you use this tool, please cite the PanTS dataset:
+
+> Li W, Zhou X, Chen Q, Lin T, Bassi PRAS, Płotka S, Ćwikła JB, Chen X, Ye C, Zhu Z, Ding K, Li H, Wang K, Yang Y, Tang Y, Xu D, Yuille AL, Zhou Z. PanTS: The Pancreatic Tumor Segmentation Dataset. Advances in Neural Information Processing Systems (NeurIPS 2025), Datasets and Benchmarks Track; 2025. https://doi.org/10.48550/arXiv.2507.01291
+
+The citation for the accompanying article will be added.
